@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스페이스 파이터 - 아케이드 비행기 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- 시작 화면 -->
+        <div id="startScreen" class="screen">
+            <div class="title">
+                <h1>스페이스 파이터</h1>
+                <div class="subtitle">SPACE FIGHTER</div>
+            </div>
+            <div class="menu">
+                <button id="startButton" class="menu-button">게임 시작</button>
+                <button id="instructionsButton" class="menu-button">조작법</button>
+            </div>
+            <div class="instructions" id="instructions">
+                <h2>조작법</h2>
+                <p>← → ↑ ↓ : 이동</p>
+                <p>스페이스바 : 발사</p>
+                <p>적을 처치하여 점수를 획득하세요!</p>
+                <p>파워업을 획득하여 강해지세요!</p>
+                <button id="closeInstructions" class="menu-button">닫기</button>
+            </div>
+        </div>
+
+        <!-- 게임 오버 화면 -->
+        <div id="gameOverScreen" class="screen hidden">
+            <div class="title">
+                <h1>게임 오버</h1>
+                <div class="subtitle">GAME OVER</div>
+            </div>
+            <div class="score-display">
+                <div class="final-score">최종 점수: <span id="finalScore">0</span></div>
+                <div class="high-score">최고 점수: <span id="highScore">0</span></div>
+            </div>
+            <div class="menu">
+                <button id="restartButton" class="menu-button">다시 시작</button>
+                <button id="menuButton" class="menu-button">메인 메뉴</button>
+            </div>
+        </div>
+
+        <!-- 게임 중 HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-item">
+                <span class="hud-label">점수:</span>
+                <span id="score">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">생명:</span>
+                <span id="lives">3</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">레벨:</span>
+                <span id="level">1</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">파워:</span>
+                <span id="power">1</span>
+            </div>
+        </div>
+
+        <!-- 보스 경고 -->
+        <div id="bossWarning" class="hidden">
+            <div class="warning-text">⚠️ 보스 등장! ⚠️</div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
